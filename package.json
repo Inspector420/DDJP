@@ -1,0 +1,20 @@
+{
+  "name": "ddjp",
+  "private": true,
+  "description": "Decentralized DJ Protocol \u2014 static client-side Matrix app. This manifest is BUILD/AUDIT ONLY: the app ships the vendored bundle in lib/ and needs no npm install to run. These devDependencies pin what the vendored SDK is built from, so Dependabot / npm audit can flag CVEs. eslint is pinned the same way: the LINT GUARD requires it (npm install), and a missing install FAILS the suite rather than skipping \u2014 see tests/check-lint.js. playwright-core is pinned the same way, developer-only: the PAGE TEST (npm run test:page, its own lane, not the suite) drives the installed Chrome with it, downloads no browser, and is never shipped \u2014 see tests/page-test.js.",
+  "scripts": {
+    "test": "node tests/run-all.js",
+    "build:vendor": "bash tools/build-vendor.sh",
+    "audit": "npm audit --audit-level=high",
+    "bump": "node tools/bump-version.js",
+    "lint": "node tests/check-lint.js",
+    "test:page": "node tests/page-test.js"
+  },
+  "devDependencies": {
+    "@matrix-org/matrix-sdk-crypto-wasm": "18.3.1",
+    "esbuild": "0.28.1",
+    "matrix-js-sdk": "41.8.0",
+    "eslint": "8.57.1",
+    "playwright-core": "1.65.1"
+  }
+}
