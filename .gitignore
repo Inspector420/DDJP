@@ -1,0 +1,6 @@
+# Keeps what is not the app off GitHub, even if it ends up in App/ (the owner's L2).
+supp/
+Test-Kit/
+node_modules/
+# Our own notes: the page _ABOUT.md of each folder
+_*.md
